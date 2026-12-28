@@ -1087,6 +1087,7 @@
             <file role="test" name="tests/openswoole_http_server/cookie_delete.phpt" />
             <file role="test" name="tests/openswoole_http_server/cookie_encoding.phpt" />
             <file role="test" name="tests/openswoole_http_server/cookie_max_age.phpt" />
+            <file role="test" name="tests/openswoole_http_server/cookie_partitioned.phpt" />
             <file role="test" name="tests/openswoole_http_server/cookie_samesite.phpt" />
             <file role="test" name="tests/openswoole_http_server/cookie_vs_rawcookie.phpt" />
             <file role="test" name="tests/openswoole_http_server/cookies.phpt" />

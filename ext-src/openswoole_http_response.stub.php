@@ -22,8 +22,8 @@ namespace OpenSwoole\Http {
 		public function end(?string $data = null): bool {}
 		public function sendfile(string $fileName, int $offset = 0, int $length = 0): bool {}
 		public function redirect(string $url, int $status_code = 302): ?bool {}
-		public function cookie(string $key, ?string $value = null, int $expire = 0, string $path = "", string $domain = "", bool $secure = false, bool $httpOnly = false, string $sameSite = "", string $priority = ""): bool {}
-		public function rawcookie(string $key, ?string $value = null, int $expire = 0, string $path = "", string $domain = "", bool $secure = false, bool $httpOnly = false, string $sameSite = "", string $priority = ""): bool {}
+		public function cookie(string $key, ?string $value = null, int $expire = 0, string $path = "", string $domain = "", bool $secure = false, bool $httpOnly = false, string $sameSite = "", string $priority = "", bool $partitioned = false): bool {}
+		public function rawcookie(string $key, ?string $value = null, int $expire = 0, string $path = "", string $domain = "", bool $secure = false, bool $httpOnly = false, string $sameSite = "", string $priority = "", bool $partitioned = false): bool {}
 		public function header(string $key, string $value, bool $format = true): bool {}
 		public function initHeader(): bool {}
 		public function isWritable(): bool {}
