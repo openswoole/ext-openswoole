@@ -927,9 +927,9 @@ static void php_openswoole_http_response_cookie(INTERNAL_FUNCTION_PARAMETERS, co
          *priority = nullptr;
     zend_long expires = 0;
     size_t name_len, value_len = 0, path_len = 0, domain_len = 0, samesite_len = 0, priority_len = 0;
-    zend_bool secure = 0, httponly = 0;
+    zend_bool secure = 0, httponly = 0, partitioned = 0;
 
-    ZEND_PARSE_PARAMETERS_START(1, 9)
+    ZEND_PARSE_PARAMETERS_START(1, 10)
     Z_PARAM_STRING(name, name_len)
     Z_PARAM_OPTIONAL
     Z_PARAM_STRING(value, value_len)
@@ -940,6 +940,7 @@ static void php_openswoole_http_response_cookie(INTERNAL_FUNCTION_PARAMETERS, co
     Z_PARAM_BOOL(httponly)
     Z_PARAM_STRING(samesite, samesite_len)
     Z_PARAM_STRING(priority, priority_len)
+    Z_PARAM_BOOL(partitioned)
     ZEND_PARSE_PARAMETERS_END_EX(RETURN_FALSE);
 
     HttpContext *ctx = php_openswoole_http_response_get_and_check_context(ZEND_THIS);
@@ -947,7 +948,7 @@ static void php_openswoole_http_response_cookie(INTERNAL_FUNCTION_PARAMETERS, co
         RETURN_FALSE;
     }
 
-    size_t cookie_size = name_len /* + value_len */ + path_len + domain_len + samesite_len + priority_len + 140;
+    size_t cookie_size = name_len /* + value_len */ + path_len + domain_len + samesite_len + priority_len + 160;
     char *cookie = nullptr, *date = nullptr;
 
     if (name_len > 0 && strpbrk(name, "=,; \t\r\n\013\014") != nullptr) {
@@ -1023,6 +1024,9 @@ static void php_openswoole_http_response_cookie(INTERNAL_FUNCTION_PARAMETERS, co
     if (priority_len > 0) {
         strlcat(cookie, "; priority=", cookie_size);
         strlcat(cookie, priority, cookie_size);
+    }
+    if (partitioned) {
+        strlcat(cookie, "; partitioned", cookie_size);
     }
     add_next_index_stringl(
         openswoole_http_init_and_read_property(
